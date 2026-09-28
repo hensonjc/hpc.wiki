@@ -33,8 +33,8 @@ error           = hello.err
 log             = hello.log
 
 request_cpus    = 1
-request_memory  = 1GB
-request_disk    = 1GB
+request_memory  = 512GB
+request_disk    = 200MB
 
 queue
 ```
