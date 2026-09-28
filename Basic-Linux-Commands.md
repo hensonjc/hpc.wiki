@@ -1,5 +1,3 @@
-# Basic Linux Commands
-
 When you log in to the cluster, you're using a text-only interface called the **command line**. Instead of clicking icons, you type commands. This page covers the handful you'll use constantly.
 
 ## How to practice
