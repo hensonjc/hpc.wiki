@@ -16,7 +16,39 @@ You'll be copying commands from this page and pasting them into your terminal.
   - **Linux:** press `Ctrl+Shift+V`
 - After pasting a command, press **Enter** to run it.
 
-## Step 1: Make a folder for this tutorial
+## What is scratch space?
+
+Your **home directory** is where you land when you log in. It's usually small. **Scratch space** is a large, fast storage area meant for running jobs and holding data while you work on it.
+
+- Run your jobs from scratch, not from your home directory.
+- Scratch is for **temporary** files. It is usually **not backed up**, and old files may be deleted automatically after a period of time.
+- Copy anything important to a safe place when you're done.
+
+## Step 1: Go to your scratch space
+
+Type this and press Enter:
+
+```bash
+cd /scratch/$USER
+```
+
+`$USER` is a shortcut that the system replaces with your own username, so you can paste this command exactly as written.
+
+To confirm you're in the right place, type:
+
+```bash
+pwd
+```
+
+You should see something like this (with your own username):
+
+```text
+/scratch/username
+```
+
+If you get an error like `No such file or directory`, ask your instructor for the correct scratch path.
+
+## Step 2: Make a folder for this tutorial
 
 It's tidy to keep each project in its own folder. Copy and paste this, then press Enter:
 
@@ -30,19 +62,19 @@ Now move into that folder:
 cd first_job
 ```
 
-To confirm you're in the right place, type:
+Check where you are:
 
 ```bash
 pwd
 ```
 
-You should see a path that ends with `first_job`, for example:
+You should see a path that ends with `first_job`:
 
 ```text
-/home/username/first_job
+/scratch/username/first_job
 ```
 
-## Step 2: Create the program with nano
+## Step 3: Create the program with nano
 
 We'll write a very small program that prints a message, the name of the computer it runs on, and the date.
 
@@ -63,7 +95,7 @@ hostname
 date
 ```
 
-Your screen should look like the text above. **Don't press Enter after pasting** unless you need a new line.
+**Don't press Enter after pasting** unless you need a new line.
 
 ### How to save and exit nano
 
@@ -105,7 +137,7 @@ login01
 Mon Sep 28 10:00:05 UTC 2026
 ```
 
-## Step 3: Create the submit file
+## Step 4: Create the submit file
 
 HTCondor needs a second file, called a **submit file**, that tells it what to run and how much computer power to give it.
 
@@ -149,7 +181,7 @@ Save and exit the same way as before:
 | `request_disk` | How much disk space you need |
 | `queue` | "Start the job now" |
 
-## Step 4: Check your files
+## Step 5: Check your files
 
 Type:
 
@@ -165,9 +197,9 @@ hello.sh  hello.sub
 
 If either is missing, go back to the step where you created it.
 
-## Step 5: Submit the job
+## Step 6: Submit the job
 
-This sends your job to HTCondor:
+Make sure you're still in your scratch folder (`pwd` should show a path ending in `first_job`). Then submit:
 
 ```bash
 condor_submit hello.sub
@@ -182,7 +214,7 @@ Submitting job(s).
 
 The number (123 here) is your **cluster ID**. Yours will be different.
 
-## Step 6: Check on your job
+## Step 7: Check on your job
 
 ```bash
 condor_q
@@ -196,7 +228,7 @@ This shows your jobs in the queue. Look at the `ST` column:
 
 You can run `condor_q` again every few seconds to watch the status change.
 
-## Step 7: Look at the results
+## Step 8: Look at the results
 
 Once your job is done, new files will appear in your folder. Check with:
 
@@ -238,10 +270,19 @@ cat hello.err
 cat hello.log
 ```
 
+## Coming back later
+
+If you log out and return another day, your files are still in scratch (until they're cleaned up). To get back to your folder:
+
+```bash
+cd /scratch/$USER/first_job
+```
+
 ## Common problems
 
 | Problem | What to try |
 |---|---|
+| **`No such file or directory` when going to scratch** | The scratch path may be different on this cluster. Ask your instructor. |
 | **`nano: command not found`** | Ask your instructor. You may need to use a different editor such as `vi`. |
 | **I pasted text and it looks messy in nano** | Press **Ctrl+X**, then press **N** if it asks to save, and start again with `nano hello.sh`. |
 | **`Permission denied` when running `./hello.sh`** | You skipped `chmod +x hello.sh`. Run that command and try again. |
