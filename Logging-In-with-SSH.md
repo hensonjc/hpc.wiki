@@ -1,4 +1,3 @@
-# Logging In with SSH
 
 SSH (Secure Shell) is how you connect to an HPC cluster from your own computer. It gives you a command-line window on the cluster's login node.
 
