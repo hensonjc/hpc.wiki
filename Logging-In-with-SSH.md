@@ -20,7 +20,7 @@ In the examples below, replace `username` and `login.cluster.edu` with your own 
 Type this command and press Enter:
 
 ```bash
-ssh username@login.cluster.edu
+ssh username@tarakitu.uog.edu
 ```
 
 ## Step 3: Accept the host key (first time only)
@@ -33,6 +33,34 @@ Are you sure you want to continue connecting (yes/no)?
 ```
 
 Type `yes` and press Enter. You won't be asked again for this cluster.
+
+```
+╰─ ssh hensonj@tarakitu.uog.edu                                                                                                                                                          ─╯
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+ Guam NSF
+  ______ _____   _____  _____      _____  
+ |  ____|  __ \ / ____|/ ____|    |  __ \ 
+ | |__  | |__) | (___ | |     ___ | |__) |
+ |  __| |  ___/ \___ \| |    / _ \|  _  / 
+ | |____| |     ____) | |___| (_) | | \ \ 
+ |______|_|    |_____/ \_____\___/|_|  \_\
+                                          
+ *******************************************
+
+  National Science Foundation - OIA-1946352
+
+ *******************************************
+
+ Please acknowledge NSF in your publications 
+ if you use this cluster for data analysis.
+
+ Si Yu'os Ma'åse!
+
+hensonj@tarakitu.uog.edu's password:
+```
 
 ## Step 4: Enter your password
 
