@@ -1,1 +1,1 @@
-Welcome to the hpc wiki!
+$${\color{red}Welcome \space \color{lightblue}to the \space \color{lightgreen}{HPC wiki!}}$$
