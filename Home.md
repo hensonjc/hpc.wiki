@@ -35,6 +35,8 @@ New to clusters? Start here, in order:
 
 1. [What is HPC?](What-is-HPC) — the basic concepts and terms
 2. [Logging In with SSH](Logging-In-with-SSH) — connecting to the cluster
+3. [Basic Linux Commands](Basic-Linux-Commands)
+   - [File Permissions](File-Permissions)
 
 ## HTCondor
 
