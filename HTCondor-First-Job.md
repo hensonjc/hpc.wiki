@@ -1,5 +1,3 @@
-# Running Your First HTCondor Job
-
 HTCondor is a system that runs your programs on a pool of shared computers. In this tutorial you'll create a tiny program, tell HTCondor to run it, and look at the results. No experience needed. Just follow each step in order.
 
 ## Before you start
@@ -15,7 +13,7 @@ You'll be copying commands from this page and pasting them into your terminal.
 
 **2. Paste:** click inside your terminal window, then:
 
-- **Windows (PowerShell or Windows Terminal):** right-click, or press `Ctrl+V`
+- **Windows (PowerShell or Windows command prompt):** right-click, or press `Ctrl+V`
 - **Mac Terminal:** press `Cmd+V`
 - **Linux:** press `Ctrl+Shift+V`
 
@@ -44,7 +42,7 @@ Your **home directory** is where you land when you log in. It's usually small. *
 Copy, paste, and press Enter:
 
 ```bash
-cd /scratch/$USER
+cd /media/SCRATCH/$USER
 ```
 
 `$USER` is a shortcut that the system replaces with your own username, so you can paste this command exactly as written.
@@ -58,7 +56,7 @@ pwd
 You should see something like this (with your own username):
 
 ```text
-/scratch/username
+/media/SCRATCH/username
 ```
 
 If you get an error like `No such file or directory`, ask your instructor for the correct scratch path.
@@ -86,7 +84,7 @@ pwd
 You should see a path that ends with `first_job`:
 
 ```text
-/scratch/username/first_job
+media/SCRATCH/username/first_job
 ```
 
 ## Step 3: Create the program with nano
@@ -105,9 +103,10 @@ Now copy this text and paste it into the editor:
 
 ```bash
 #!/bin/bash
-echo "Hello from HTCondor!"
-hostname
-date
+echo "Hello from $(hostname)"
+echo "Started at $(date)"
+sleep 10
+echo "Done."
 ```
 
 **Remember:** inside nano, pasting only adds text to the file. Don't press Enter after pasting.
@@ -171,8 +170,8 @@ error           = hello.err
 log             = hello.log
 
 request_cpus    = 1
-request_memory  = 1GB
-request_disk    = 1GB
+request_memory  = 128MB
+request_disk    = 1MB
 
 queue
 ```
@@ -224,10 +223,10 @@ You should see something like:
 
 ```text
 Submitting job(s).
-1 job(s) submitted to cluster 123.
+1 job(s) submitted to cluster 1234.
 ```
 
-The number (123 here) is your **cluster ID**. Yours will be different.
+The number (1234 here) is your **cluster ID**. Yours will be different.
 
 ## Step 7: Check on your job
 
