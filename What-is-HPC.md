@@ -1,4 +1,3 @@
-# What is HPC?
 
 HPC stands for **High-Performance Computing**. It means using many powerful computers together to solve problems that would take too long, or be too big, for a single laptop or desktop.
 
