@@ -1,4 +1,4 @@
-HTCondor is a system that runs your programs on a pool of shared computers. In this tutorial you'll create a tiny program, tell HTCondor to run it, and look at the results. No experience needed. Just follow each step in order.
+UOG HTCondor is a system that runs your programs on a pool of shared computers. In this tutorial you'll create a tiny program, tell HTCondor to run it, and look at the results. No experience needed. Just follow each step in order.
 
 ## Before you start
 
@@ -14,7 +14,6 @@ You'll be copying commands from this page and pasting them into your terminal.
   - **Windows (PowerShell or Windows Terminal):** right-click in the terminal window, or press `Ctrl+V`
   - **Mac Terminal:** press `Cmd+V`
   - **Linux:** press `Ctrl+Shift+V`
-- After pasting a command, press **Enter** to run it.
 
 ## What is scratch space?
 
@@ -71,7 +70,7 @@ pwd
 You should see a path that ends with `first_job`:
 
 ```text
-/scratch/username/first_job
+/media/SCRATCH/username/first_job
 ```
 
 ## Step 3: Create the program with nano
