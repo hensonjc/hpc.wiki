@@ -3,7 +3,7 @@ SSH (Secure Shell) is how you connect to an HPC cluster from your own computer. 
 
 ## What you need
 
-- Your cluster **username** and **password** (or SSH key)
+- Your cluster **username** and **password**
 - The cluster's **hostname**: tarakitu.uog.edu
 - A connection to the required network. Some clusters need a campus VPN when you're off campus.
 
@@ -11,13 +11,14 @@ In the examples below, replace `username` and `login.cluster.edu` with your own 
 
 ## Step 1: Open a terminal
 
-- **Windows 10/11:** open **Windows Terminal** or **PowerShell** from the Start menu.
+- **Windows 10/11:** open **Windows command prompt** or **PowerShell** from the Start menu.
 - **Mac:** open **Terminal** (search for it with Spotlight).
 - **Linux:** open your terminal application.
 
 ## Step 2: Connect
 
-Type this command and press Enter:
+Type this command and press Enter: 
+Replace username with your assigned username.
 
 ```bash
 ssh username@tarakitu.uog.edu
@@ -28,7 +29,7 @@ ssh username@tarakitu.uog.edu
 The first time you connect, you'll see a message like this:
 
 ```text
-The authenticity of host 'login.cluster.edu' can't be established.
+The authenticity of host 'tarakitu.uog.edu' can't be established.
 Are you sure you want to continue connecting (yes/no)?
 ```
 
