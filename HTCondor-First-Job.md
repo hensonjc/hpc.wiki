@@ -1,5 +1,3 @@
-# Running Your First HTCondor Job
-
 HTCondor is a job scheduling system used to run computing jobs across a pool of shared machines. This tutorial walks through submitting a basic job from start to finish.
 
 ## Prerequisites
