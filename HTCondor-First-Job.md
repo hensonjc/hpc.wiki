@@ -45,7 +45,7 @@ Your **home directory** is where you land when you log in. It's usually small. *
 Copy, paste, and press Enter:
 
 ```bash
-cd /scratch/$USER
+cd media/SCRATCH/$USER
 ```
 
 `$USER` is a shortcut that the system replaces with your own username, so you can paste this command exactly as written.
@@ -59,7 +59,7 @@ pwd
 You should see something like this (with your own username):
 
 ```text
-/scratch/username
+media/SCRATCH/username
 ```
 
 If you get an error like `No such file or directory`, ask your instructor for the correct scratch path.
@@ -87,7 +87,7 @@ pwd
 You should see a path that ends with `first_job`:
 
 ```text
-/scratch/username/first_job
+media/SCRATCH/username/first_job
 ```
 
 ## Step 3: Create the program with nano
@@ -106,9 +106,10 @@ Now copy this text and paste it into the editor:
 
 ```bash
 #!/bin/bash
-echo "Hello from HTCondor!"
-hostname
-date
+echo "Hello from $(hostname)"
+echo "Started at $(date)"
+sleep 10
+echo "Done."
 ```
 
 **Remember:** inside nano, pasting only adds text to the file. Don't press Enter after pasting.
@@ -139,7 +140,9 @@ Nothing will be printed. That's normal. It means it worked.
 
 ### Test it (optional)
 
-You can run the program yourself to make sure it works before giving it to HTCondor:
+You can run the program yourself to make sure it works before giving it to HTCondor: 
+
+$$ \color{red}{This\ is\ for\ testing\ purposes\ only.\ We\ highly\ discourage\ running\ scripts\ in\ the\ login\ node\ hostname:\ EPSCoRServer\ } $$
 
 ```bash
 ./hello.sh
@@ -148,9 +151,9 @@ You can run the program yourself to make sure it works before giving it to HTCon
 You should see something like:
 
 ```text
-Hello from HTCondor!
-login01
-Mon Sep 28 10:00:05 UTC 2026
+Hello from EPSCoRServer
+Started at Mon Sep 28 17:49:36 ChST 2026
+Done.
 ```
 
 ## Step 4: Create the submit file
@@ -172,7 +175,7 @@ error           = hello.err
 log             = hello.log
 
 request_cpus    = 1
-request_memory  = 1GB
+request_memory  = 128GB
 request_disk    = 1GB
 
 queue
@@ -267,12 +270,12 @@ cat hello.out
 You should see something like this:
 
 ```text
-Hello from HTCondor!
-node042.cluster.edu
-Mon Sep 28 10:02:11 UTC 2026
+Hello from citadel3
+Started at Mon Sep 28 12:13:59 ChST 2026
+Done.
 ```
 
-Notice the second line is a different computer name than when you tested it yourself. That's because HTCondor ran your job on a **compute node**, not the login node. **You just ran your first job on a cluster!**
+Notice the first line is a different computer name than when you tested it yourself. That's because EPSCoRServer ran your job on a **compute node**, not the login node. **You just ran your first job on a cluster node!**
 
 ## If something went wrong
 
