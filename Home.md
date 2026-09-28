@@ -20,6 +20,34 @@
 
 
 <p align="center">
-  <img src="https://images.pexels.com/photos/17489160/pexels-photo-17489160.jpeg" width="500">
+  <img src="https://images.pexels.com/photos/17489160/pexels-photo-17489160.jpeg" width="300">
 </p>
 
+# HPC Resources
+
+Welcome! This wiki has beginner-friendly tutorials for using high-performance computing (HPC) systems. No prior experience with clusters or the command line is needed.
+
+**Use the menu on the right side of this page** to jump to any topic.
+
+## Getting Started
+
+New to clusters? Start here, in order:
+
+1. [What is HPC?](What-is-HPC) — the basic concepts and terms
+2. [Logging In with SSH](Logging-In-with-SSH) — connecting to the cluster
+
+## HTCondor
+
+Learn to submit and manage jobs:
+
+- [Your First Job](HTCondor-First-Job) — write, submit, and check your first job
+
+## How to use these tutorials
+
+- Each tutorial has commands in gray boxes. Hover over a box and click the copy icon, then paste it into your terminal.
+- Follow the steps in order. Each one builds on the last.
+- Stuck? Check the **Common Problems** table at the bottom of each tutorial page first.
+
+## Questions?
+
+If something isn't working or doesn't make sense, [contact info / hensonj@triton.uog.edu]
