@@ -7,7 +7,7 @@ HTCondor is a system that runs your programs on a pool of shared computers. In t
 
 ## How to copy and paste into the terminal
 
-You'll be copying commands from this page and pasting them into your terminal.
+You'll be copying commands from this page and pasting them into your terminal prompt.
 
 **1. Copy:** hover over a gray code box on this page and click the copy icon in the top-right corner.
 
@@ -19,7 +19,10 @@ You'll be copying commands from this page and pasting them into your terminal.
 
 **3. Run it:** pasting only puts the text on the screen. Nothing happens until you press **Enter**. Press Enter to run the command.
 
-For example, copy this command, paste it, and press Enter:
+For example, copy this command, paste it, and press Enter: on your terminal prompt: Your prompt may look like this:
+
+
+$`\color{lightgreen}{\texttt{username@EPSCoRServer:/\$}}`$
 
 ```bash
 pwd
