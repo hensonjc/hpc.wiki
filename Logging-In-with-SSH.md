@@ -35,7 +35,7 @@ Are you sure you want to continue connecting (yes/no)?
 Type `yes` and press Enter. You won't be asked again for this cluster.
 
 ```
-╰─ ssh hensonj@tarakitu.uog.edu                                                                                                                                                          ─╯
+╰─ ssh username@tarakitu.uog.edu                                                                                                                                                          ─╯
 ** WARNING: connection is not using a post-quantum key exchange algorithm.
 ** This session may be vulnerable to "store now, decrypt later" attacks.
 ** The server may need to be upgraded. See https://openssh.com/pq.html
@@ -59,7 +59,7 @@ Type `yes` and press Enter. You won't be asked again for this cluster.
 
  Si Yu'os Ma'åse!
 
-hensonj@tarakitu.uog.edu's password:
+username@tarakitu.uog.edu's password:
 ```
 
 ## Step 4: Enter your password
