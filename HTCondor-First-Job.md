@@ -1,5 +1,3 @@
-# Running Your First HTCondor Job
-
 HTCondor is a system that runs your programs on a pool of shared computers. In this tutorial you'll create a tiny program, tell HTCondor to run it, and look at the results. No experience needed. Just follow each step in order.
 
 ## Before you start
