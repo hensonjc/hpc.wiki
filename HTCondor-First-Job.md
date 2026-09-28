@@ -90,9 +90,10 @@ Now copy and paste this text into the editor:
 
 ```bash
 #!/bin/bash
-echo "Hello from HTCondor!"
-hostname
-date
+echo "Hello from $(hostname)"
+echo "Started at $(date)"
+sleep 10
+echo "Done."
 ```
 
 **Don't press Enter after pasting** unless you need a new line.
@@ -132,8 +133,7 @@ You can run the program yourself to make sure it works before giving it to HTCon
 You should see something like:
 
 ```text
-Hello from HTCondor!
-login01
+Hello from EPSCoRServer
 Mon Sep 28 10:00:05 UTC 2026
 ```
 
@@ -156,8 +156,8 @@ error           = hello.err
 log             = hello.log
 
 request_cpus    = 1
-request_memory  = 1GB
-request_disk    = 1GB
+request_memory  = 128MB
+request_disk    = 1MB
 
 queue
 ```
@@ -209,10 +209,10 @@ You should see something like:
 
 ```text
 Submitting job(s).
-1 job(s) submitted to cluster 123.
+1 job(s) submitted to cluster 2004.
 ```
 
-The number (123 here) is your **cluster ID**. Yours will be different.
+The number (2004 here) is your **cluster ID**. Yours will be different.
 
 ## Step 7: Check on your job
 
@@ -242,7 +242,7 @@ You should now see:
 hello.err  hello.log  hello.out  hello.sh  hello.sub
 ```
 
-Print the output file:
+Print the output file: use command (cat) short for concatenate
 
 ```bash
 cat hello.out
@@ -251,9 +251,9 @@ cat hello.out
 You should see something like this:
 
 ```text
-Hello from HTCondor!
-node042.cluster.edu
-Mon Sep 28 10:02:11 UTC 2026
+Hello from citadel3
+Started at Mon Sep 28 12:13:59 ChST 2026
+Done.
 ```
 
 Notice the second line is a different computer name than when you tested it yourself. That's because HTCondor ran your job on a **compute node**, not the login node. **You just ran your first job on a cluster!**
