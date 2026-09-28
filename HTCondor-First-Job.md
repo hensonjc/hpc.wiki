@@ -1,13 +1,60 @@
-HTCondor is a job scheduling system used to run computing jobs across a pool of shared machines. This tutorial walks through submitting a basic job from start to finish.
+HTCondor is a system that runs your programs on a pool of shared computers. In this tutorial you'll create a tiny program, tell HTCondor to run it, and look at the results. No experience needed. Just follow each step in order.
 
-## Prerequisites
+## Before you start
 
-- You should already have an account and be able to log in to the submit node via SSH. See [Logging In with SSH](Logging-In-with-SSH) if you need help.
-- No prior HTCondor experience needed.
+- You need to be logged in to the cluster. If you aren't sure how, see [Logging In with SSH](Logging-In-with-SSH).
+- Everything below is typed into the **terminal** window where you're logged in to the cluster.
 
-## Step 1: Write the program to run
+## How to copy and paste into the terminal
 
-Create a file called `hello.sh`:
+You'll be copying commands from this page and pasting them into your terminal.
+
+- **Copy:** hover over a gray code box on this page and click the copy icon in the top-right corner.
+- **Paste into the terminal:**
+  - **Windows (PowerShell or Windows Terminal):** right-click in the terminal window, or press `Ctrl+V`
+  - **Mac Terminal:** press `Cmd+V`
+  - **Linux:** press `Ctrl+Shift+V`
+- After pasting a command, press **Enter** to run it.
+
+## Step 1: Make a folder for this tutorial
+
+It's tidy to keep each project in its own folder. Copy and paste this, then press Enter:
+
+```bash
+mkdir first_job
+```
+
+Now move into that folder:
+
+```bash
+cd first_job
+```
+
+To confirm you're in the right place, type:
+
+```bash
+pwd
+```
+
+You should see a path that ends with `first_job`, for example:
+
+```text
+/home/username/first_job
+```
+
+## Step 2: Create the program with nano
+
+We'll write a very small program that prints a message, the name of the computer it runs on, and the date.
+
+**nano** is a simple text editor that works inside the terminal. To create a new file called `hello.sh`, type:
+
+```bash
+nano hello.sh
+```
+
+The screen will change to a blank editor. You'll see a list of shortcuts at the bottom. The `^` symbol means the **Ctrl** key, so `^X` means `Ctrl+X`.
+
+Now copy and paste this text into the editor:
 
 ```bash
 #!/bin/bash
@@ -16,15 +63,59 @@ hostname
 date
 ```
 
-Make it executable:
+Your screen should look like the text above. **Don't press Enter after pasting** unless you need a new line.
+
+### How to save and exit nano
+
+1. Press **Ctrl+O** (the letter O, not zero). This means "save" (nano calls it "Write Out").
+2. At the bottom, nano asks `File Name to Write: hello.sh`. Just press **Enter** to confirm.
+3. Press **Ctrl+X** to exit nano and go back to the terminal.
+
+You're back at the normal prompt. To check the file was saved, type:
+
+```bash
+cat hello.sh
+```
+
+`cat` prints the contents of a file. You should see the four lines you pasted.
+
+### Make the program runnable
+
+Computers need to be told a file is allowed to run as a program. Type:
 
 ```bash
 chmod +x hello.sh
 ```
 
-## Step 2: Write the submit file
+Nothing will be printed. That's normal. It means it worked.
 
-The submit file tells HTCondor what to run and what resources it needs. Create a file called `hello.sub`:
+### Test it (optional)
+
+You can run the program yourself to make sure it works before giving it to HTCondor:
+
+```bash
+./hello.sh
+```
+
+You should see something like:
+
+```text
+Hello from HTCondor!
+login01
+Mon Sep 28 10:00:05 UTC 2026
+```
+
+## Step 3: Create the submit file
+
+HTCondor needs a second file, called a **submit file**, that tells it what to run and how much computer power to give it.
+
+Open a new file in nano:
+
+```bash
+nano hello.sub
+```
+
+Copy and paste this into the editor:
 
 ```text
 executable      = hello.sh
@@ -33,58 +124,140 @@ error           = hello.err
 log             = hello.log
 
 request_cpus    = 1
-request_memory  = 512GB
-request_disk    = 200MB
+request_memory  = 1GB
+request_disk    = 1GB
 
 queue
 ```
 
-## Step 3: Submit the job
+Save and exit the same way as before:
+
+1. Press **Ctrl+O**
+2. Press **Enter**
+3. Press **Ctrl+X**
+
+### What do these lines mean?
+
+| Line | Meaning |
+|---|---|
+| `executable` | The program to run (our `hello.sh`) |
+| `output` | File where the program's normal output will be saved |
+| `error` | File where any error messages will be saved |
+| `log` | File where HTCondor records what happened to your job |
+| `request_cpus` | How many CPU cores you need |
+| `request_memory` | How much memory (RAM) you need |
+| `request_disk` | How much disk space you need |
+| `queue` | "Start the job now" |
+
+## Step 4: Check your files
+
+Type:
+
+```bash
+ls
+```
+
+`ls` lists the files in the current folder. You should see:
+
+```text
+hello.sh  hello.sub
+```
+
+If either is missing, go back to the step where you created it.
+
+## Step 5: Submit the job
+
+This sends your job to HTCondor:
 
 ```bash
 condor_submit hello.sub
 ```
 
-HTCondor will reply with something like:
+You should see something like:
 
 ```text
+Submitting job(s).
 1 job(s) submitted to cluster 123.
 ```
 
-That number is your cluster ID. You can use it to check on your job.
+The number (123 here) is your **cluster ID**. Yours will be different.
 
-## Step 4: Check the job status
+## Step 6: Check on your job
 
 ```bash
 condor_q
 ```
 
-The `ST` column shows the status: `I` means idle (waiting) and `R` means running. If your job already finished, it won't show up here. That's normal.
+This shows your jobs in the queue. Look at the `ST` column:
 
-## Step 5: View the output
+- `I` means **idle**: waiting for a free computer
+- `R` means **running**
+- If you see no jobs listed, your job has probably already **finished**. That's fine.
 
-Once the job is done, look at the output file:
+You can run `condor_q` again every few seconds to watch the status change.
+
+## Step 7: Look at the results
+
+Once your job is done, new files will appear in your folder. Check with:
+
+```bash
+ls
+```
+
+You should now see:
+
+```text
+hello.err  hello.log  hello.out  hello.sh  hello.sub
+```
+
+Print the output file:
 
 ```bash
 cat hello.out
 ```
 
-You should see something like:
+You should see something like this:
 
 ```text
 Hello from HTCondor!
 node042.cluster.edu
-Mon Sep 28 10:00:05 ChST 2026
+Mon Sep 28 10:02:11 UTC 2026
 ```
 
-The hostname will be the compute node your job ran on. If something went wrong, check `hello.err` and `hello.log` for details.
+Notice the second line is a different computer name than when you tested it yourself. That's because HTCondor ran your job on a **compute node**, not the login node. **You just ran your first job on a cluster!**
 
-## Common issues
+## If something went wrong
 
-- **Job stays idle for a long time:** the pool may be busy, or you may be requesting more resources than are available.
-- **`hello.out` is empty or missing:** check `hello.err` and `hello.log` for the actual error.
-- **"Permission denied":** make sure you ran `chmod +x hello.sh` before submitting.
-- **`condor_submit: command not found`:** you may not be on the submit node. Check that you're logged in to the right machine.
+Look at the error and log files:
+
+```bash
+cat hello.err
+```
+
+```bash
+cat hello.log
+```
+
+## Common problems
+
+| Problem | What to try |
+|---|---|
+| **`nano: command not found`** | Ask your instructor. You may need to use a different editor such as `vi`. |
+| **I pasted text and it looks messy in nano** | Press **Ctrl+X**, then press **N** if it asks to save, and start again with `nano hello.sh`. |
+| **`Permission denied` when running `./hello.sh`** | You skipped `chmod +x hello.sh`. Run that command and try again. |
+| **`condor_submit: command not found`** | You may not be on the right machine. Make sure you're logged in to the cluster's login/submit node. |
+| **`condor_q` shows the job as `I` for a long time** | The cluster may be busy. Wait a few minutes. If it stays idle for a long time, ask your instructor. |
+| **`hello.out` is empty or missing** | The job may not have finished yet. Wait a bit and check `condor_q`, then look at `hello.err` and `hello.log`. |
+| **I made a typo in a file** | Open it again with `nano hello.sh` (or `nano hello.sub`), fix it, then save with Ctrl+O, Enter, Ctrl+X. |
+
+## Quick reference: nano
+
+| To do this | Press |
+|---|---|
+| Save the file | `Ctrl+O`, then `Enter` |
+| Exit nano | `Ctrl+X` |
+| Cancel and exit without saving | `Ctrl+X`, then `N` |
+| Move around | Arrow keys |
 
 ## Next step
 
