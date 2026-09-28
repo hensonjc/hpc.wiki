@@ -4,7 +4,7 @@ SSH (Secure Shell) is how you connect to an HPC cluster from your own computer. 
 ## What you need
 
 - Your cluster **username** and **password** (or SSH key)
-- The cluster's **hostname**, such as `login.cluster.edu`. Ask your instructor or system administrator if you don't have it.
+- The cluster's **hostname**: tarakitu.uog.edu
 - A connection to the required network. Some clusters need a campus VPN when you're off campus.
 
 In the examples below, replace `username` and `login.cluster.edu` with your own details.
