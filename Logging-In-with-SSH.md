@@ -82,6 +82,8 @@ You are now on the cluster's login node. Try a command to check:
 ```bash
 hostname
 ```
+You should see it return: $${\color{lightgreen}EPSCorServer}$$
+
 
 ## Logging out
 
