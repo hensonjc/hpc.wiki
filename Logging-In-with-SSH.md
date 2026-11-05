@@ -69,6 +69,8 @@ Type your password and press Enter.
 
 **Note:** nothing will appear on screen while you type your password, not even dots. This is normal. Just type it and press Enter.
 
+**If this is your first time, type in your temp pass provided to you. Then after, will be prompted to create a new password.
+
 ## Step 5: You're in
 
 You should now see a prompt like this:
