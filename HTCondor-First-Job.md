@@ -22,7 +22,7 @@ You'll be copying commands from this page and pasting them into your terminal pr
 For example, copy this command, paste it, and press Enter: on your terminal prompt: Your prompt may look like this:
 
 
-$`\color{lightgreen}{\texttt{username@EPSCoRServer:/\$}}`$
+$`\color{lightgreen}{\texttt{your_username@EPSCoRServer:/\$}}`$
 
 ```bash
 pwd
@@ -59,7 +59,7 @@ pwd
 You should see something like this (with your own username):
 
 ```text
-media/SCRATCH/username
+media/SCRATCH/your_username
 ```
 
 If you get an error like `No such file or directory`, ask your instructor for the correct scratch path.
@@ -87,7 +87,7 @@ pwd
 You should see a path that ends with `first_job`:
 
 ```text
-media/SCRATCH/username/first_job
+media/SCRATCH/your_username/first_job
 ```
 
 ## Step 3: Create the program with nano
